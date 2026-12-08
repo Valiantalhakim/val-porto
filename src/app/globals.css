@@ -26,14 +26,6 @@ body {
   overflow-x: hidden;
 }
 
-.project-filter-scroll {
-  scrollbar-width: none;
-}
-
-.project-filter-scroll::-webkit-scrollbar {
-  display: none;
-}
-
 @keyframes matrix-code-flow-left {
   0% {
     transform: translateX(0);

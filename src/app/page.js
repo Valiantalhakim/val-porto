@@ -4,7 +4,7 @@ import HeroSection from "@/components/hero/HeroSection";
 
 export default function Home() {
   return (
-    <main>
+    <main className="flex flex-col gap-10 lg:gap-14">
       <HeroSection />
       <DemoSection />
       <AboutSection />

@@ -1,0 +1,49 @@
+import Image from "next/image";
+import { techLogoMap } from "@/components/project/card/projectTechLogos";
+
+export default function DemoDetails() {
+  return (
+    <div data-scroll-reveal="2" className="mx-auto w-full min-w-0 max-w-lg break-words text-center lg:text-left">
+      <h3 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        AI Scheduling App
+      </h3>
+      <p className="mt-5 text-lg leading-relaxed text-slate-100">
+        A mobile chat app for scheduling meetings with an AI assistant developed by Develab&apos;s AI team.
+      </p>
+      <p className="mt-3 leading-relaxed text-slate-300">
+        Each participant can connect Google Calendar or Microsoft Outlook. The assistant checks
+        their availability and suggests meeting times that work for everyone.
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-slate-400">
+        This demo shows the first version of the app. Company policy restricts public demos of the latest version.
+      </p>
+
+      <div className="mt-8 border-t border-white/10 pt-6">
+        <h4 className="text-base font-semibold text-white">My contribution</h4>
+        <p className="mt-3 leading-relaxed text-slate-300">
+          I worked as a mobile frontend developer at Develab, building the app&apos;s interface with Flutter.
+        </p>
+        <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-slate-300 marker:text-sky-300 lg:list-outside lg:pl-5">
+          <li>Built Flutter screens for contacts, scheduling, and settings.</li>
+          <li>Worked on the chat room UI, including the in-chat AI assistant.</li>
+          <li>Built the sign-in and registration UI.</li>
+        </ul>
+      </div>
+
+      <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-sky-200 lg:justify-start">
+        <span>Flutter</span>
+        <span aria-hidden="true">·</span>
+        <span>Develab Internship</span>
+      </p>
+      <a
+        href="https://github.com/Valiantalhakim/Schedule-chat-app-Intern"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition-colors hover:border-sky-300/35 hover:bg-sky-300/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+      >
+        View source code on GitHub
+        <Image src={techLogoMap.GitHub} alt="" width={18} height={18} />
+      </a>
+    </div>
+  );
+}

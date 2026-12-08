@@ -30,7 +30,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-label="About Muhammad Valiant Althaf Alhakim"
-      className="relative isolate min-h-screen overflow-hidden px-6 py-24 text-white sm:px-8 lg:px-10 lg:py-32"
+      className="relative isolate overflow-hidden px-6 pb-16 text-white sm:px-8 lg:px-10 lg:pb-24"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div

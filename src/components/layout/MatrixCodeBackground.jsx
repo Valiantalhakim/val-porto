@@ -26,11 +26,12 @@ function MatrixRow({ value, index }) {
   const opacity = 0.34 + (index % 5) * 0.055;
   const directionClass =
     index % 2 === 0 ? "matrix-code-row-left" : "matrix-code-row-right";
+  const desktopOnly = index % 4 >= 2 ? "hidden lg:block" : "";
 
   return (
     <span
       aria-hidden="true"
-      className={`matrix-code-row ${directionClass} absolute left-[-70%] w-[240%] whitespace-nowrap font-mono text-[11px] font-semibold leading-5 tracking-[0.16em] text-[#25ff5a]`}
+      className={`matrix-code-row ${directionClass} ${desktopOnly} absolute left-[-70%] w-[240%] whitespace-nowrap font-mono text-[11px] font-semibold leading-5 tracking-[0.16em] text-[#25ff5a]`}
       style={{
         animationDelay: delay,
         animationDuration: duration,
@@ -49,13 +50,13 @@ export default function MatrixCodeBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.5rem] bg-black"
     >
-      <div className="absolute inset-0 opacity-95 blur-[0.25px]">
+      <div className="absolute inset-0 lg:opacity-95 lg:blur-[0.25px]">
         {codeRows.map((value, index) => (
           <MatrixRow key={`${value}-${index}`} value={value} index={index} />
         ))}
       </div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(34,197,94,0.18),transparent_48%),linear-gradient(90deg,rgba(0,0,0,0.48),rgba(0,0,0,0.12)_48%,rgba(0,0,0,0.48))]" />
-      <div className="absolute inset-0 bg-black/22 backdrop-blur-[0.7px]" />
+      <div className="absolute inset-0 bg-black/22 lg:backdrop-blur-[0.7px]" />
     </div>
   );
 }

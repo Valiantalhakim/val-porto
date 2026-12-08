@@ -97,7 +97,7 @@ export default function ProjectGalleryCard({ project, revealOrder }) {
       animate={{ y: 0 }}
       exit={{ opacity: 0, y: 16 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative cursor-pointer overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 shadow-xl shadow-black/20 backdrop-blur-xl transition-colors hover:border-sky-300/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+      className={`group relative isolate cursor-pointer overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950 p-5 shadow-xl shadow-black/20 transition-colors hover:border-sky-300/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
         isSplit ? "md:col-span-2 xl:col-span-3" : ""
       }`}
     >

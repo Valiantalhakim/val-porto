@@ -52,9 +52,9 @@ export default function HeroSection() {
       id="home"
       aria-label="Personal portfolio hero"
       data-scroll-reveal="0"
-      className="relative isolate flex min-h-screen overflow-hidden text-white"
+      className="relative isolate flex overflow-hidden text-white"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-32 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pb-16 lg:pt-24">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-16 sm:px-8 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pt-24">
         <motion.div
           variants={containerVariants}
           initial="hidden"
