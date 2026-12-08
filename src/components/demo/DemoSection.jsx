@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { techLogoMap } from "@/components/project/card/projectTechLogos";
-import "devices.css/dist/devices.min.css";
 import styles from "./DemoSection.module.css";
 
 export default function DemoSection() {
@@ -12,32 +11,31 @@ export default function DemoSection() {
         Demo One of My Projects
       </h2>
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div data-scroll-reveal="1" className="min-w-0">
-          <p id="demo-input-note" className="mx-auto mb-5 max-w-sm px-2 text-sm leading-relaxed text-yellow-300">
+        <div className="min-w-0">
+          <p id="demo-input-note" data-scroll-reveal="1" className="mx-auto mb-5 max-w-sm px-2 text-sm leading-relaxed text-yellow-300">
             <strong className="font-semibold text-red-400">How to try the demo</strong>
             <span className="mt-1 block">
               This demo use dummy data. Use made-up names, email addresses,
               and other details when filling out forms.
             </span>
           </p>
-          <div className={`${styles.phone} device device-iphone-x`}>
-            <div className="device-frame">
-              <div className="device-screen overflow-hidden">
-                <iframe
-                  className={`${styles.demoFrame} block border-0 bg-white`}
-                  src={demoUrl}
-                  title="Mobile project demo"
-                  aria-describedby="demo-input-note"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-            <div className="device-stripe pointer-events-none" aria-hidden="true" />
-            <div className="device-header pointer-events-none" aria-hidden="true" />
-            <div className="device-sensors pointer-events-none" aria-hidden="true" />
-            <div className="device-btns pointer-events-none" aria-hidden="true" />
-            <div className="device-power pointer-events-none" aria-hidden="true" />
+          <div className={styles.phone}>
+            <iframe
+              className={`${styles.demoFrame} block border-0 bg-white`}
+              src={demoUrl}
+              title="Mobile project demo"
+              aria-describedby="demo-input-note"
+              loading="lazy"
+            />
           </div>
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mt-4 inline-flex min-h-11 items-center rounded-full border border-sky-300/35 px-4 text-sm font-medium text-sky-100 hover:bg-sky-300/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          >
+            Open demo in new tab
+          </a>
         </div>
 
         <div data-scroll-reveal="2" className="mx-auto w-full min-w-0 max-w-lg break-words text-left">

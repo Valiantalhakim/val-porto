@@ -1,48 +1,25 @@
-.demoFrame {
-  --demo-scale: 0.95;
-  width: calc(100% / var(--demo-scale));
-  height: calc(100% / var(--demo-scale));
-  max-width: none;
-  transform: scale(var(--demo-scale));
-  transform-origin: top left;
-}
-
-/* Keep the camera details in the top bezel, above the display. */
-.phone :global(.device-header) {
-  top: 8px;
-  height: 20px;
-}
-
-.phone :global(.device-sensors)::before,
-.phone :global(.device-sensors)::after {
-  transform: translateY(-16px);
-}
-
-.phone.phone {
-  display: block;
+.phone {
+  width: 100%;
+  max-width: 420px;
   margin-inline: auto;
-  zoom: 0.58;
+  padding: 16px 8px 10px;
+  border: 1px solid #475569;
+  border-radius: 28px;
+  background: #0f172a;
 }
 
-@media (min-width: 400px) {
-  .phone.phone {
-    zoom: 0.75;
-  }
+.demoFrame {
+  width: 100%;
+  height: clamp(420px, 74svh, 760px);
+  border-radius: 16px;
 }
 
-@media (min-width: 640px) {
-  .phone.phone {
-    zoom: 0.85;
-  }
-}
-
-@media (hover: hover) {
-  :global(html):has(.demoFrame) {
-    scrollbar-gutter: stable;
-  }
-
-  /* The embedded app is hosted on a separate origin. */
-  :global(html):has(.demoFrame:hover) {
-    overflow-y: hidden;
-  }
+.phone::before {
+  display: block;
+  width: 46px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: #475569;
+  content: "";
 }
