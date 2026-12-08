@@ -7,7 +7,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const portrait = await readFile(join(process.cwd(), "public", "foto saya.jpeg"));
+  const portrait = await readFile(join(process.cwd(), "public", "Foto-Valiant-Transparan.png"));
 
   return new ImageResponse(
     (
@@ -38,7 +38,7 @@ export default async function OpenGraphImage() {
         {/* ImageResponse renders its own image element. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={"data:image/jpeg;base64," + portrait.toString("base64")}
+          src={"data:image/png;base64," + portrait.toString("base64")}
           alt=""
           width={300}
           height={340}
