@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { techLogoMap } from "@/components/project/card/projectTechLogos";
 
+const contributions = [
+  "Built Flutter screens for contacts, scheduling, and settings.",
+  "Worked on the chat room UI, including the in-chat AI assistant.",
+  "Built the sign-in and registration UI.",
+];
+
 export default function DemoDetails() {
   return (
     <div data-scroll-reveal="2" className="mx-auto w-full min-w-0 max-w-lg break-words text-center lg:text-left">
@@ -23,10 +29,10 @@ export default function DemoDetails() {
         <p className="mt-3 leading-relaxed text-slate-300">
           I worked as a mobile frontend developer at Develab, building the app&apos;s interface with Flutter.
         </p>
-        <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-slate-300 marker:text-sky-300 lg:list-outside lg:pl-5">
-          <li>Built Flutter screens for contacts, scheduling, and settings.</li>
-          <li>Worked on the chat room UI, including the in-chat AI assistant.</li>
-          <li>Built the sign-in and registration UI.</li>
+        <ul className="mx-auto mt-3 w-fit max-w-full list-outside list-disc space-y-2 pl-5 text-left leading-relaxed text-slate-300 marker:text-sky-300 lg:mx-0">
+          {contributions.map((contribution) => (
+            <li key={contribution}>{contribution}</li>
+          ))}
         </ul>
       </div>
 

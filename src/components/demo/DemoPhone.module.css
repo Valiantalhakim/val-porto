@@ -1,25 +1,32 @@
 .phone {
   position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
-  max-width: 408px;
+  max-width: 388px;
+  aspect-ratio: 9 / 19.5;
   margin-inline: auto;
   padding: 6px;
   border: 1px solid #96a1af;
-  border-radius: 47px;
+  border-radius: clamp(35px, 12vw, 50px);
   background: linear-gradient(145deg, #a4aebb, #37404e 24%, #121721 53%, #808b9a);
   box-shadow: inset 0 0 0 2px #c3ccd344, 0 24px 50px #0009;
 }
 
 .screen {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
   overflow: hidden;
   border: 3px solid #080a0e;
-  border-radius: 40px;
+  border-radius: clamp(28px, calc(12vw - 7px), 43px);
   background: white;
 }
 
 .statusBar {
   position: relative;
   display: flex;
+  flex: none;
   min-height: 44px;
   align-items: center;
   justify-content: space-between;
@@ -36,7 +43,8 @@
 
 .demoFrame {
   width: 100%;
-  height: clamp(420px, 74svh, 760px);
+  min-height: 0;
+  flex: 1 1 0;
 }
 
 .cameraPill {
@@ -64,6 +72,7 @@
 }
 
 .homeIndicator {
+  flex: none;
   width: 32%;
   height: 4px;
   margin: 6px auto 7px;
