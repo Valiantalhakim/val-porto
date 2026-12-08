@@ -17,17 +17,14 @@ export default function AboutCards({ cards = [] }) {
         return (
           <CardWrapper
             key={card.name}
+            data-scroll-reveal={index % 3}
             href={card.href}
             aria-label={card.href ? `Open ${card.name} certification` : undefined}
             className={card.href ? "block focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black" : undefined}
           >
             <motion.article
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.45 }}
               transition={{
                 duration: 0.55,
-                delay: index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -4, scale: 1.01 }}

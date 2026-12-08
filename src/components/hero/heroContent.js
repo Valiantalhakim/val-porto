@@ -1,9 +1,9 @@
 export const heroContent = {
   name: "Muhammad Valiant Althaf Alhakim",
   shortName: "Valiant Alhakim",
-  subtitle: "BICT with International Certified Software Engineer",
+  subtitle: "Junior Software Engineer | Mobile, Web & AI Automation | QA Automation with Appium",
   description:
-    "Passionate Software Engineer with experience in full-stack web development, mobile development, and AI-powered systems & automation workflows. Focused on building modern and scalable digital solutions.",
+    "I build mobile and web apps, and automate the work around them. I've built an Appium test automation system for 300-400 test cases per scenario, prototyped AI agents with RAG in Langflow, and designed and developed apps in Flutter and Laravel.",
   // Edit these links to match your real portfolio routes and assets.
   links: {
     projects: "/projects",
@@ -13,7 +13,7 @@ export const heroContent = {
     github: "https://github.com/Valiantalhakim",
   },
   // Edit this path if you rename or replace the photo in /public.
-  profileImage: "/foto%20saya.jpeg",
+  profileImage: "/Foto-Valiant-Transparan.png",
 };
 
 export const heroContacts = [

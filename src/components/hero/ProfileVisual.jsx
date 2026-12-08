@@ -15,6 +15,8 @@ import { profileEntrance } from "./heroAnimations";
 import { profileParticles } from "./heroContent";
 import ParticleField from "./ParticleField";
 
+const portraitSizes = "(min-width: 1024px) 540px, (min-width: 640px) 460px, min(436px, calc(100vw - 32px))";
+
 export default function ProfileVisual({ imageSrc, alt }) {
   const imageFrameRef = useRef(null);
   const spotlightX = useMotionValue(210);
@@ -98,7 +100,7 @@ export default function ProfileVisual({ imageSrc, alt }) {
       initial={profileEntrance.initial}
       animate={profileEntrance.animate}
       transition={profileEntrance.transition}
-      className="relative mx-auto flex w-full max-w-[320px] flex-col items-center justify-center sm:max-w-[360px] lg:max-w-[410px]"
+      className="relative mx-auto flex w-full max-w-[420px] flex-col items-center justify-center sm:max-w-[460px] lg:max-w-[540px]"
     >
       <motion.div
         aria-hidden="true"
@@ -114,22 +116,21 @@ export default function ProfileVisual({ imageSrc, alt }) {
       <motion.div
         animate={{ y: [0, -14, 0] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-2 shadow-2xl shadow-sky-950/40 backdrop-blur-xl"
+        className="relative w-[calc(100%+1rem)] sm:w-full"
       >
         <div
           ref={imageFrameRef}
-          className="relative h-full w-full overflow-hidden rounded-[1.55rem]"
+          className="relative w-full [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent),linear-gradient(to_bottom,black_64%,transparent)] [mask-composite:intersect]"
         >
           <Image
             src={imageSrc}
             alt={alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 440px, (min-width: 640px) 390px, 100vw"
-            className="scale-125 object-contain object-bottom grayscale contrast-125 saturate-50 sepia-[0.18] hue-rotate-[165deg] brightness-75"
+            width={916}
+            height={865}
+            preload
+            sizes={portraitSizes}
+            className="block h-auto w-full grayscale contrast-125 saturate-50 sepia-[0.18] hue-rotate-[165deg] brightness-75"
           />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(125,211,252,0.12)_1px,transparent_1px)] bg-[size:100%_9px] mix-blend-screen" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(2,6,23,0.58)_100%)]" />
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -139,22 +140,13 @@ export default function ProfileVisual({ imageSrc, alt }) {
               src={imageSrc}
               alt=""
               fill
-              sizes="(min-width: 1024px) 440px, (min-width: 640px) 390px, 100vw"
-              className="scale-125 object-contain object-bottom"
+              sizes={portraitSizes}
+              className="object-contain object-bottom"
               style={{
                 WebkitMaskImage: spotlightMask,
                 maskImage: spotlightMask,
               }}
             />
-            <motion.div
-              className="absolute inset-0"
-              style={{
-                WebkitMaskImage: spotlightMask,
-                maskImage: spotlightMask,
-              }}
-            >
-              <div className="h-full w-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.2),transparent_48%)] mix-blend-soft-light" />
-            </motion.div>
           </motion.div>
           <motion.div
             aria-hidden="true"
@@ -165,7 +157,6 @@ export default function ProfileVisual({ imageSrc, alt }) {
               opacity: revealOpacity,
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/5" />
         </div>
       </motion.div>
       <HeroContactLinks />

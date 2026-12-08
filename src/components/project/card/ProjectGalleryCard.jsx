@@ -48,7 +48,7 @@ function getScreenshotAnimation({ isSplit, hasSingleScreenshot, index, total }) 
   };
 }
 
-export default function ProjectGalleryCard({ project }) {
+export default function ProjectGalleryCard({ project, revealOrder }) {
   const [isSplit, setIsSplit] = useState(false);
   const [activeScreenshot, setActiveScreenshot] = useState(null);
   const hasSingleScreenshot = project.screenshots.length === 1;
@@ -87,13 +87,14 @@ export default function ProjectGalleryCard({ project }) {
   return (
     <motion.article
       layout
+      data-scroll-reveal={revealOrder}
       role="button"
       tabIndex={0}
       aria-expanded={isSplit}
       onClick={toggleSplit}
       onKeyDown={handleCardKeyDown}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ y: 24 }}
+      animate={{ y: 0 }}
       exit={{ opacity: 0, y: 16 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className={`group relative cursor-pointer overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 shadow-xl shadow-black/20 backdrop-blur-xl transition-colors hover:border-sky-300/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${

@@ -51,6 +51,7 @@ export default function HeroSection() {
     <section
       id="home"
       aria-label="Personal portfolio hero"
+      data-scroll-reveal="0"
       className="relative isolate flex min-h-screen overflow-hidden text-white"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-32 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:pb-16 lg:pt-24">
@@ -65,7 +66,7 @@ export default function HeroSection() {
             className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.045] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-sky-100/90 backdrop-blur-xl lg:mx-0"
           >
             <Sparkles className="h-3.5 w-3.5 text-sky-300" />
-            AI Software Engineer Portfolio
+            Software Engineer Portfolio
           </motion.div>
 
           <motion.h1
@@ -87,6 +88,10 @@ export default function HeroSection() {
             className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg lg:mx-0"
           >
             {heroContent.description}
+          </motion.p>
+
+          <motion.p variants={itemVariants} className="mt-4 text-sm font-medium text-sky-100/90">
+            Fresh Graduate
           </motion.p>
 
           <motion.nav

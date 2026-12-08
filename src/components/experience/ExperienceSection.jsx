@@ -57,7 +57,7 @@ export default function ExperienceSection() {
 
           <div className="grid gap-6">
             {experiences.map((experience, index) => (
-              <div key={experience.company} className="relative lg:pl-12">
+              <div key={experience.company} data-scroll-reveal={index % 3} className="relative lg:pl-12">
                 <div className="absolute left-[1.05rem] top-8 hidden h-3 w-3 rounded-full border border-sky-200/50 bg-sky-300 shadow-[0_0_22px_rgba(125,211,252,0.8)] lg:block" />
                 <ExperienceCard experience={experience} />
               </div>
