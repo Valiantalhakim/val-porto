@@ -1,5 +1,6 @@
 "use client";
 
+import TextReveal from "@/components/layout/TextReveal";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -72,8 +73,7 @@ export default function CIITCertificationPage() {
               CCIT Certificate & Grade
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-              Certificate and academic grade document from CCIT Faculty of
-              Engineering Universitas Indonesia.
+              <TextReveal text={"Certificate and academic grade document from CCIT Faculty of Engineering Universitas Indonesia."} />
             </p>
           </div>
         </header>

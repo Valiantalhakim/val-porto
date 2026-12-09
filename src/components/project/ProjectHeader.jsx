@@ -1,3 +1,4 @@
+import TextReveal from "@/components/layout/TextReveal";
 import { motion } from "framer-motion";
 import { ArrowLeft, LayoutGrid, Sparkles } from "lucide-react";
 import Image from "next/image";
@@ -32,11 +33,10 @@ export default function ProjectHeader() {
           Engineering Showcase
         </div>
         <h1 className="mt-5 text-4xl font-semibold tracking-normal text-white sm:text-5xl lg:text-6xl">
-          Projects
+          <TextReveal text="Projects" effect="slide" />
         </h1>
         <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
-          A selected gallery of project examples from my GitHub repositories,
-          including screenshots, source code links, and development work.
+          <TextReveal text={"A selected gallery of project examples from my GitHub repositories, including screenshots, source code links, and development work."} />
         </p>
         <a
           href="https://github.com/Valiantalhakim?tab=repositories"

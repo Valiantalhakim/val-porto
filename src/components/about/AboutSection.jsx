@@ -8,7 +8,8 @@ import {
   techStack,
 } from "./aboutContent";
 import TechStackOrbit from "./TechStackOrbit";
-import TypingHighlight from "./TypingHighlight";
+import TypingHighlight from "@/components/layout/TypingHighlight";
+import TextReveal from "@/components/layout/TextReveal";
 
 const aboutFocus = [
   {
@@ -30,7 +31,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-label="About Muhammad Valiant Althaf Alhakim"
-      className="relative isolate overflow-hidden px-6 pb-16 text-white sm:px-8 lg:px-10 lg:pb-24"
+      className="relative isolate overflow-hidden px-6 text-white sm:px-8 lg:px-10"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div
@@ -43,17 +44,18 @@ export default function AboutSection() {
           </div>
 
           <h2 className="mx-auto max-w-3xl text-3xl font-semibold leading-tight tracking-normal text-white sm:text-4xl lg:text-5xl">
-            {aboutContent.title}
+            <TextReveal text={aboutContent.title} effect="slide" />
           </h2>
 
-          <div className="mt-6">
+          <p className="mx-auto mt-6 min-h-16 max-w-2xl text-lg font-medium leading-8 text-sky-100 sm:text-xl">
             <TypingHighlight text={aboutContent.highlight} />
-          </div>
+          </p>
 
           <TechStackOrbit items={techStack} />
         </div>
 
         <aside
+          data-scroll-reveal="0"
           className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-5 shadow-2xl shadow-sky-950/20 backdrop-blur-2xl sm:p-6 lg:order-1"
         >
           <div className="mb-6 flex items-start justify-between gap-4">
@@ -62,7 +64,7 @@ export default function AboutSection() {
                 Education & Certification
               </p>
               <h3 className="mt-2 text-2xl font-semibold text-white">
-                Learning path
+                click if you want to see my transcript and certification
               </h3>
             </div>
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-sky-200/10 bg-sky-300/10 text-sky-200">
@@ -82,7 +84,7 @@ export default function AboutSection() {
                   className="flex items-center gap-3 rounded-2xl bg-black/20 px-4 py-3 text-sm text-slate-300"
                 >
                   <Icon className="h-4 w-4 shrink-0 text-sky-300" />
-                  <span>{item.label}</span>
+                  <TextReveal text={item.label} effect="highlight" />
                 </div>
               );
             })}

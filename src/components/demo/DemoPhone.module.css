@@ -18,6 +18,7 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
+  overscroll-behavior-y: contain;
   border: 3px solid #080a0e;
   border-radius: clamp(28px, calc(12vw - 7px), 43px);
   background: white;

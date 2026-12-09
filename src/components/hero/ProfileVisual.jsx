@@ -111,7 +111,7 @@ export default function ProfileVisual({ imageSrc, alt }) {
       <div className="absolute top-[6%] h-[68%] w-[88%] rounded-full border border-sky-200/10" />
       <div className="absolute top-[0%] h-[80%] w-[104%] rounded-full border border-white/[0.04]" />
 
-      <ParticleField particles={profileParticles} variant="profile" />
+      <ParticleField particles={profileParticles} />
 
       <motion.div
         animate={{ y: [0, -14, 0] }}

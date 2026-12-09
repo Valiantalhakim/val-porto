@@ -1,5 +1,6 @@
 "use client";
 
+import TextReveal from "@/components/layout/TextReveal";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, BriefcaseBusiness, Sparkles } from "lucide-react";
@@ -36,11 +37,10 @@ export default function ExperienceSection() {
               Professional Journey
             </div>
             <h1 className="mt-5 text-4xl font-semibold tracking-normal text-white sm:text-5xl lg:text-6xl">
-              Experience
+              <TextReveal text="Experience" effect="slide" />
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-              Internship experiences, engineering explorations, and real-world
-              software development journey.
+              <TextReveal text={"Internship experiences, engineering explorations, and real-world software development journey."} />
             </p>
           </div>
         </motion.header>

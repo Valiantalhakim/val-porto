@@ -1,3 +1,4 @@
+import TextReveal from "@/components/layout/TextReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, FileText } from "lucide-react";
@@ -41,7 +42,7 @@ export default function AEUTranscriptPage() {
               Asia e University Transcript
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-              Academic transcript document from Asia e University.
+              <TextReveal text={"Academic transcript document from Asia e University."} />
             </p>
           </div>
         </header>

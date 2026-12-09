@@ -14,7 +14,7 @@ export const filters = [
   "Automation",
 ];
 
-export const projectSections = [
+const projectSections = [
   {
     title: "AI & Automation Projects",
     subtitle:

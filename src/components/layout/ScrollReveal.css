@@ -1,0 +1,27 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"]:not(:focus-within, :has(.fixed.inset-0)) {
+    opacity: 0;
+  }
+
+  [data-reveal-state="visible"] {
+    opacity: 1;
+    animation: reveal-on-scroll 450ms ease-out backwards;
+  }
+
+  [data-reveal-state="visible"][data-scroll-reveal="1"] {
+    animation-delay: 75ms;
+  }
+
+  [data-reveal-state="visible"][data-scroll-reveal="2"] {
+    animation-delay: 150ms;
+  }
+
+  [data-reveal-state="visible"]:focus-within {
+    animation: none;
+  }
+
+  @keyframes reveal-on-scroll {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
