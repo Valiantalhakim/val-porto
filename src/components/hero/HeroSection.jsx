@@ -1,5 +1,7 @@
 "use client";
 
+import TypingHighlight from "@/components/layout/TypingHighlight";
+import TextReveal from "@/components/layout/TextReveal";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -73,21 +75,21 @@ export default function HeroSection() {
             variants={itemVariants}
             className="text-balance text-4xl font-semibold leading-tight tracking-normal text-white sm:text-5xl md:text-6xl xl:text-7xl"
           >
-            {heroContent.name}
+            <TextReveal text={heroContent.name} effect="mask" />
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
             className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-8 text-sky-100/90 sm:text-xl lg:mx-0"
           >
-            {heroContent.subtitle}
+            <TypingHighlight text={heroContent.subtitle} />
           </motion.p>
 
           <motion.p
             variants={itemVariants}
             className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg lg:mx-0"
           >
-            {heroContent.description}
+            <TextReveal text={heroContent.description} />
           </motion.p>
 
           <motion.p variants={itemVariants} className="mt-4 text-sm font-medium text-sky-100/90">

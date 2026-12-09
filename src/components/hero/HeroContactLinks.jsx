@@ -9,7 +9,6 @@ export default function HeroContactLinks() {
       </p>
       <div className="mx-auto flex max-w-[150px] justify-center gap-3 sm:max-w-none sm:gap-4">
         {heroContacts.map((contact) => {
-          const isPending = contact.href === "#";
           const isExternal = contact.href.startsWith("http");
 
           return (
@@ -17,14 +16,8 @@ export default function HeroContactLinks() {
               key={contact.id}
               href={contact.href}
               aria-label={contact.label}
-              aria-disabled={isPending}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
-              onClick={(event) => {
-                if (isPending) {
-                  event.preventDefault();
-                }
-              }}
               className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.045] shadow-lg shadow-black/20 backdrop-blur-xl transition-colors hover:border-sky-300/35 hover:bg-sky-300/10 sm:h-12 sm:w-12 sm:rounded-2xl sm:shadow-xl"
             >
               <Image

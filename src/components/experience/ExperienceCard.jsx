@@ -1,42 +1,28 @@
 "use client";
 
+import TextReveal from "@/components/layout/TextReveal";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, MapPin } from "lucide-react";
 import { cardVariants } from "./experienceData";
 
-function LogoPlaceholder({ company, Icon, accent, logo }) {
-  const initials = company
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join("");
-
+function CompanyLogo({ company, accent, logo }) {
   return (
     <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] shadow-inner shadow-white/5">
       <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-20`} />
-      {logo ? (
-        <Image
-          src={logo}
-          alt={`${company} logo`}
-          fill
-          sizes="56px"
-          className="object-contain p-2"
-        />
-      ) : (
-        <>
-          <Icon className="relative h-5 w-5 text-sky-100" />
-          <span className="sr-only">{initials} logo placeholder</span>
-        </>
-      )}
+      <Image
+        src={logo}
+        alt={`${company} logo`}
+        fill
+        sizes="56px"
+        className="object-contain p-2"
+      />
     </div>
   );
 }
 
 export default function ExperienceCard({ experience }) {
-  const Icon = experience.icon;
   const CardWrapper = experience.href ? Link : "div";
 
   return (
@@ -56,9 +42,8 @@ export default function ExperienceCard({ experience }) {
 
         <div className="relative">
           <div className="flex items-start gap-4">
-            <LogoPlaceholder
+            <CompanyLogo
               company={experience.company}
-              Icon={Icon}
               accent={experience.accent}
               logo={experience.logo}
             />
@@ -84,7 +69,7 @@ export default function ExperienceCard({ experience }) {
           </div>
 
           <p className="mt-5 text-sm leading-7 text-slate-300">
-            {experience.description}
+            <TextReveal text={experience.description} />
           </p>
         </div>
 

@@ -1,0 +1,209 @@
+.book {
+  grid-template-columns: minmax(0, 1fr);
+  height: clamp(28rem, 128vw, 33rem);
+  padding: 8px 9px 13px;
+  border: 1px solid #936970;
+  border-radius: 12px 18px 18px 12px;
+  background: linear-gradient(135deg, #714351, #432632 55%, #693d4a);
+  box-shadow: 0 25px 50px #0009, inset 0 0 0 3px #c58b982e;
+  perspective: 1800px;
+  touch-action: pan-x pinch-zoom;
+}
+
+.contents,
+.page {
+  position: relative;
+  min-height: 0;
+  background-color: #f7ecd7;
+  color: #392c27;
+}
+
+.contents,
+.page[data-side="left"] {
+  border-radius: 7px 0 0 10px;
+  background-image: linear-gradient(90deg, #fff8e9, #f1e4cb 92%, #c8b08c);
+  box-shadow: 0 4px #c9b28f, 0 7px #e7d2ab;
+}
+
+.book,
+.pageStack {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.pageStack {
+  box-shadow: 2px 4px #c9b28f, 4px 7px #e7d2ab, 6px 9px #ae9371;
+}
+
+.page {
+  --print-photo-height: 17.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem clamp(0.9rem, 3vw, 2.2rem) 2.4rem;
+  border-radius: 8px 8px 10px 10px;
+  background-image: linear-gradient(180deg, #cbbb9e 0, #f2e4ca 4%, #fff7e7 14%, #fbf2df 95%, #e9d8b9);
+}
+
+.page[data-category="work"] {
+  --print-photo-height: clamp(10rem, 42vw, 14rem);
+}
+
+.clipping {
+  rotate: -4deg;
+}
+
+.clipping:only-child {
+  grid-column: 1 / -1;
+  max-width: min(90%, 17.5rem);
+}
+
+.page[data-category="social"] .clipping:only-child {
+  align-self: start;
+  justify-self: start;
+  margin-inline-start: 5%;
+}
+
+.page[data-category="study-abroad"] .clipping:only-child {
+  align-self: end;
+  justify-self: end;
+  margin-inline-end: 5%;
+  rotate: 4deg;
+}
+
+.page[data-caption-beside="true"] .clipping:only-child {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  align-self: center;
+  justify-self: center;
+  max-width: 27rem;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+  margin: 0;
+  rotate: 0deg;
+}
+
+.page[data-caption-beside="true"] .print {
+  rotate: -4deg;
+}
+
+.photoGroup[data-paired="true"] {
+  display: grid;
+  width: min(100%, 7rem);
+  justify-self: center;
+  gap: 0.75rem;
+}
+
+.photoGroup[data-paired="true"] .print:last-child {
+  rotate: 5deg;
+}
+
+.page:not([data-caption-beside="true"]) .print {
+  max-width: calc(var(--print-photo-height) * (var(--photo-ratio)) + 0.72rem);
+  margin-inline: auto;
+}
+
+.print {
+  padding: 0.36rem 0.36rem 0.85rem;
+  background: #fffef5;
+  box-shadow: 1px 5px 10px #422e2b42;
+}
+
+.print::before {
+  position: absolute;
+  z-index: 1;
+  top: -0.6rem;
+  left: 28%;
+  width: 44%;
+  height: 1.25rem;
+  clip-path: polygon(0 8%, 100% 0, 96% 18%, 100% 33%, 97% 54%, 100% 72%, 97% 100%, 0 92%, 4% 71%, 0 53%, 3% 34%);
+  background: repeating-linear-gradient(110deg, #f38eafbf 0 5px, #fab2c9c9 5px 7px);
+  rotate: -8deg;
+  content: "";
+}
+
+.page[data-category="study-abroad"] .print::before {
+  left: 54%;
+  rotate: 13deg;
+}
+
+.photo {
+  container-type: size;
+  background: #28313a;
+}
+
+.sidewaysImage {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.note {
+  margin: 0.45rem 0.15rem 0;
+  padding: 0.45rem 0.55rem;
+  background: repeating-linear-gradient(transparent 0 1.24rem, #b8919a45 1.24rem 1.3rem), #fffaf0;
+  box-shadow: 1px 3px 6px #422e2b26;
+  color: #503536;
+  font-family: Georgia, serif;
+  font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+  line-height: 1.3rem;
+  rotate: 2deg;
+}
+
+.pageNumber {
+  position: absolute;
+  right: 1.05rem;
+  bottom: 0.65rem;
+  color: #796657;
+  font: italic 0.85rem Georgia, serif;
+}
+
+.sheet {
+  transform-origin: left center;
+}
+
+.pageStack,
+.sheet {
+  transform-style: preserve-3d;
+}
+
+.sheetFront,
+.sheetBack {
+  backface-visibility: hidden;
+}
+
+.sheet[data-vertical="true"] {
+  transform-origin: center top;
+}
+
+.sheet[data-vertical="true"] .sheetBack {
+  transform: rotateX(180deg);
+}
+
+.sheetFront > .page,
+.sheetBack > .page {
+  height: 100%;
+}
+
+.sheetBack {
+  border-radius: 8px 0 0 10px;
+  background: linear-gradient(90deg, #fff7e9 8%, #efdfc0 94%, #c8b08c);
+  box-shadow: 0 7px 18px #34211e52;
+  transform: rotateY(180deg);
+}
+
+@media (min-width: 48rem) {
+  .book {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: 34rem;
+    padding: 11px 14px 16px;
+    border-radius: 17px 20px 20px 17px;
+    touch-action: auto;
+  }
+
+  .page {
+    border-radius: 0 8px 10px 0;
+    background-image: linear-gradient(90deg, #cbbb9e 0, #f2e4ca 4%, #fff7e7 14%, #fbf2df 95%, #e9d8b9);
+  }
+}
+

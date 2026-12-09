@@ -1,3 +1,4 @@
+import TextReveal from "@/components/layout/TextReveal";
 import Image from "next/image";
 import { techLogoMap } from "@/components/project/card/projectTechLogos";
 
@@ -11,23 +12,22 @@ export default function DemoDetails() {
   return (
     <div data-scroll-reveal="2" className="mx-auto w-full min-w-0 max-w-lg break-words text-center lg:text-left">
       <h3 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-        AI Scheduling App
+        <TextReveal text="AI Scheduling App" effect="words" />
       </h3>
       <p className="mt-5 text-lg leading-relaxed text-slate-100">
-        A mobile chat app for scheduling meetings with an AI assistant developed by Develab&apos;s AI team.
+        <TextReveal text={"A mobile chat app for scheduling meetings with an AI assistant developed by Develab's AI team."} />
       </p>
       <p className="mt-3 leading-relaxed text-slate-300">
-        Each participant can connect Google Calendar or Microsoft Outlook. The assistant checks
-        their availability and suggests meeting times that work for everyone.
+        <TextReveal text={"Each participant can connect Google Calendar or Microsoft Outlook. The assistant checks their availability and suggests meeting times that work for everyone."} />
       </p>
       <p className="mt-3 text-sm leading-relaxed text-slate-400">
-        This demo shows the first version of the app. Company policy restricts public demos of the latest version.
+        <TextReveal text={"This demo shows the first version of the app. Company policy restricts public demos of the latest version."} />
       </p>
 
       <div className="mt-8 border-t border-white/10 pt-6">
         <h4 className="text-base font-semibold text-white">My contribution</h4>
         <p className="mt-3 leading-relaxed text-slate-300">
-          I worked as a mobile frontend developer at Develab, building the app&apos;s interface with Flutter.
+          <TextReveal text={"I worked as a mobile frontend developer at Develab, building the app's interface with Flutter."} />
         </p>
         <ul className="mx-auto mt-3 w-fit max-w-full list-outside list-disc space-y-2 pl-5 text-left leading-relaxed text-slate-300 marker:text-sky-300 lg:mx-0">
           {contributions.map((contribution) => (
@@ -37,7 +37,7 @@ export default function DemoDetails() {
       </div>
 
       <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-sky-200 lg:justify-start">
-        <span>Flutter</span>
+        <TextReveal text="Flutter" effect="highlight" />
         <span aria-hidden="true">·</span>
         <span>Develab Internship</span>
       </p>

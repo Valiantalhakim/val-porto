@@ -1,3 +1,4 @@
+import TextReveal from "@/components/layout/TextReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ClipboardCheck } from "lucide-react";
@@ -41,7 +42,7 @@ export default function LinknetEvaluationPage() {
               LinkNet Internship Evaluation Form
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-              Internship assessment document from PT Linknet Tbk.
+              <TextReveal text={"Internship assessment document from PT Linknet Tbk."} />
             </p>
           </div>
         </header>

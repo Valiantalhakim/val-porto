@@ -147,7 +147,6 @@ export default function ProjectGalleryCard({ project, revealOrder }) {
                 <ScreenshotFrame
                   screenshot={screenshot}
                   project={project}
-                  index={index}
                   priority={index === 0}
                 />
               </motion.figure>

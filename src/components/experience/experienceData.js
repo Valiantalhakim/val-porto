@@ -1,5 +1,3 @@
-import { Bot, Code2 } from "lucide-react";
-
 export const experiences = [
   {
     company: "Develab Sdn. Bhd.",
@@ -33,7 +31,6 @@ export const experiences = [
       "GitHub",
     ],
     accent: "from-sky-300 via-blue-500 to-indigo-500",
-    icon: Bot,
   },
   {
     company: "PT Linknet Tbk",
@@ -60,7 +57,6 @@ export const experiences = [
       "Workflow Analysis",
     ],
     accent: "from-cyan-300 via-sky-500 to-blue-700",
-    icon: Code2,
   },
 ];
 

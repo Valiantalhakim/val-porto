@@ -1,3 +1,4 @@
+import TextReveal from "@/components/layout/TextReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Award, ExternalLink } from "lucide-react";
@@ -38,7 +39,7 @@ export default function NIITCertificationPage() {
               NIIT Certificate
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-              International certification from NIIT.
+              <TextReveal text={"International certification from NIIT."} />
             </p>
           </div>
         </header>

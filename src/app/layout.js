@@ -1,6 +1,7 @@
 import GlobalBackground from "@/components/layout/GlobalBackground";
 import ScrollReveal from "@/components/layout/ScrollReveal";
 import "./globals.css";
+import "@/components/layout/ScrollReveal.css";
 
 const title = "Valiant Althaf | Portfolio";
 const description =

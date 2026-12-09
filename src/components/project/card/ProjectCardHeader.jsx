@@ -1,3 +1,4 @@
+import TextReveal from "@/components/layout/TextReveal";
 import { CheckCircle2, Clock3 } from "lucide-react";
 import Badge from "../Badge";
 import TechStackLogos from "./TechStackLogos";
@@ -30,7 +31,7 @@ export default function ProjectCardHeader({ project }) {
           </div>
         </div>
         <p className="mt-3 text-sm leading-6 text-slate-300">
-          {project.description}
+          <TextReveal text={project.description} />
         </p>
         <TechStackLogos techStack={project.techStack} />
       </div>
