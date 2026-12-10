@@ -46,7 +46,12 @@
   width: 100%;
   min-height: 0;
   flex: 1 1 0;
-  zoom: 0.82;
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .demoFrame {
+    zoom: 0.82;
+  }
 }
 
 .cameraPill {
