@@ -4,6 +4,7 @@ import { useReducedMotion } from "framer-motion";
 import { useRef, useState, useSyncExternalStore } from "react";
 
 const mobileQuery = "(max-width: 767px)";
+const contentsIndex = -1;
 const pageKeys = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
 
 function subscribeToViewport(callback) {
@@ -21,7 +22,7 @@ function spreadOf(index) {
 }
 
 export function useAlbumNavigation(pageCount) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(contentsIndex);
   const [turn, setTurn] = useState(null);
   const swipeStart = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -32,7 +33,7 @@ export function useAlbumNavigation(pageCount) {
   const frontIndex = turn?.forward ? index : turn?.to ?? index;
 
   function openPage(next) {
-    if (turn || next === index || next < 0 || next >= pageCount) return;
+    if (turn || next === index || next < (mobile ? contentsIndex : 0) || next >= pageCount) return;
 
     if (reducedMotion || (!mobile && spreadOf(next) === spread)) {
       setIndex(next);
@@ -96,7 +97,7 @@ export function useAlbumNavigation(pageCount) {
     rightIndex: mobile ? displayIndex : spreadOf(displayIndex) * 2,
     hasPreviousSpread: spread > 0,
     hasNextSpread: spread < lastSpread,
-    counter: mobile ? `${index + 1} / ${pageCount}` : `${spread + 1} / ${lastSpread + 1}`,
+    counter: mobile ? (index === contentsIndex ? "Contents" : `${index + 1} / ${pageCount}`) : `${spread + 1} / ${lastSpread + 1}`,
     sheet: turn && {
       vertical: turn.vertical,
       frontIndex: turn.vertical ? frontIndex : spreadOf(frontIndex) * 2,

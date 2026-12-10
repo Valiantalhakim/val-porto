@@ -181,6 +181,7 @@
 }
 
 .sheetFront > .page,
+.sheetFront > .contents,
 .sheetBack > .page {
   height: 100%;
 }

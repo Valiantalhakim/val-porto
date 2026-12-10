@@ -21,14 +21,18 @@ export default function DocumentationSection() {
       <div {...bookEvents} className={`${styles.book} relative isolate mx-auto grid w-full overflow-hidden`} role="group" aria-label="Documentation photo album" tabIndex={0}>
         <div className="hidden min-w-0 md:grid">
           {leftIndex < 0 ? (
-            <AlbumContents pages={pages} index={album.index} turning={Boolean(sheet)} onSelect={album.openPage} />
+            <AlbumContents pages={pages} index={Math.max(0, album.index)} turning={Boolean(sheet)} onSelect={album.openPage} />
           ) : (
             <AlbumPage page={pages[leftIndex]} number={leftIndex + 1} side="left" />
           )}
         </div>
 
         <div className={`${styles.pageStack} relative grid min-w-0`}>
-          <AlbumPage page={pages[rightIndex]} number={rightIndex + 1} />
+          {rightIndex < 0 ? (
+            <AlbumContents pages={pages} index={album.index} turning={Boolean(sheet)} onSelect={album.openPage} />
+          ) : (
+            <AlbumPage page={pages[rightIndex]} number={rightIndex + 1} />
+          )}
           {sheet && (
             <motion.div
               aria-hidden="true"
@@ -40,7 +44,11 @@ export default function DocumentationSection() {
               onAnimationComplete={album.finishTurn}
             >
               <div className={`${styles.sheetFront} absolute inset-0`}>
-                <AlbumPage page={pages[sheet.frontIndex]} number={sheet.frontIndex + 1} />
+                {sheet.frontIndex < 0 ? (
+                  <AlbumContents pages={pages} index={album.index} turning />
+                ) : (
+                  <AlbumPage page={pages[sheet.frontIndex]} number={sheet.frontIndex + 1} />
+                )}
               </div>
               <div className={`${styles.sheetBack} absolute inset-0`}>
                 {sheet.backIndex >= 0 && <AlbumPage page={pages[sheet.backIndex]} number={sheet.backIndex + 1} side="left" />}
